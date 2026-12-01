@@ -1,0 +1,13 @@
+scheduled_sync:
+  target: local
+  outputs:
+    local:
+      type: postgres
+      host: "{{ env_var('PGHOST') }}"
+      port: "{{ env_var('PGPORT') | int }}"
+      dbname: "{{ env_var('PGDATABASE') }}"
+      user: "{{ env_var('PGUSER') }}"
+      password: "{{ env_var('DBT_ENV_SECRET_PGPASSWORD', '') }}"
+      sslmode: "{{ env_var('PGSSLMODE', 'prefer') }}"
+      schema: "{{ env_var('DBT_OUTPUT_SCHEMA') }}"
+      threads: 1

@@ -1,0 +1,7 @@
+name: scheduled_sync
+version: '1.0.0'
+config-version: 2
+profile: scheduled_sync
+models:
+  scheduled_sync:
+    +materialized: view
