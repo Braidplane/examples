@@ -1,5 +1,8 @@
 {
-  "bounded_window": {"exclusive_lower": 0, "inclusive_upper": 3},
+  "bounded_window": {
+    "exclusive_lower": 0,
+    "inclusive_upper": 3
+  },
   "starting_watermark": 3,
   "destination_rows": {
     "legacy_baseline": 3,
@@ -12,7 +15,5 @@
   "rollback_watermark": 6,
   "missing_rows": 0,
   "unexpected_rows": 0,
-  "duplicate_keys": 0,
-  "dbt_tests_per_successful_job": 5,
-  "dbt_invoked_after_failed_sync": false
+  "duplicate_keys": 0
 }

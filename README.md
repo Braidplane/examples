@@ -10,7 +10,7 @@ Seven synthetic workflows for authoring, adapting and inspecting Braidplane pipe
 | Apply spreadsheet overrides before CRM upsert | S3 XLSX + PostgreSQL precedence join → HubSpot | [Contact overrides](recipes/spreadsheet-contact-overrides/README.md) |
 | Project document inventory into relational reporting | MongoDB JSON array → SQL rows → MySQL | [Inventory projection](recipes/document-inventory-projection/README.md) |
 | Archive a file without parsing its bytes | HTTP file → S3 file | [File archive](recipes/opaque-file-archive/README.md) |
-| Move one scheduled sync while keeping dbt | PostgreSQL → PostgreSQL with an external scheduler | [Scheduled sync migration](recipes/scheduled-sync-dbt/README.md) |
+| Move one scheduled PostgreSQL sync | PostgreSQL → PostgreSQL with an external scheduler | [Scheduled sync migration](recipes/scheduled-sync-migration/README.md) |
 
 The first six recipes include lineage screenshots rendered from archived local execution receipts. See [capture provenance](lineage-captures.json).
 

@@ -15,7 +15,8 @@ INSERT INTO migration_source.orders VALUES
     ('outside-window', 0, 900),
     ('order-a', 1, 100),
     ('order-b', 2, 200),
-    ('order-c', 3, 300);
+    ('order-c', 3, 300),
+    ('order-d', 4, 400);
 
 -- Keep a separate legacy checkpoint even while the candidate is active.
 CREATE TABLE migration_legacy.checkpoint (watermark bigint NOT NULL);

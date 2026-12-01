@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "slug": "scheduled-sync-dbt",
-    "name": "Scheduled orders sync for dbt"
+    "slug": "scheduled-sync-migration",
+    "name": "Scheduled orders sync migration"
   },
   "steps": [
     {
