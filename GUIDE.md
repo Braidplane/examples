@@ -25,7 +25,9 @@ Your principal needs access to the selected organization/project, source/destina
 
 ## Git authoring and target setup
 
-Copy the complete collection into a writable Git repository/branch you control, keeping its relative paths. Copy the six canonical pipeline specs into a separate executable directory before attaching the backend:
+For the scheduled sync migration, follow its [setup and rehearsal](recipes/scheduled-sync-migration/README.md).
+
+Copy the complete collection into a writable Git repository/branch you control, keeping its relative paths. Copy the canonical pipeline specs into a separate executable directory before attaching the backend:
 
 ```sh
 mkdir -p pipelines

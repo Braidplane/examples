@@ -1,6 +1,6 @@
 # Braidplane pipeline examples
 
-Six synthetic workflows for authoring, adapting and inspecting Braidplane pipelines. Use the same [manifest](manifest.json) and canonical files whether you are a human or an agent.
+Seven synthetic workflows for authoring, adapting and inspecting Braidplane pipelines. Use the same [manifest](manifest.json) and canonical files whether you are a human or an agent.
 
 | Task | Connectors and composition | Start here |
 | --- | --- | --- |
@@ -10,8 +10,9 @@ Six synthetic workflows for authoring, adapting and inspecting Braidplane pipeli
 | Apply spreadsheet overrides before CRM upsert | S3 XLSX + PostgreSQL precedence join → HubSpot | [Contact overrides](recipes/spreadsheet-contact-overrides/README.md) |
 | Project document inventory into relational reporting | MongoDB JSON array → SQL rows → MySQL | [Inventory projection](recipes/document-inventory-projection/README.md) |
 | Archive a file without parsing its bytes | HTTP file → S3 file | [File archive](recipes/opaque-file-archive/README.md) |
+| Move one scheduled PostgreSQL sync | PostgreSQL → PostgreSQL with an external scheduler | [Scheduled sync migration](recipes/scheduled-sync-migration/README.md) |
 
-Each recipe includes a lineage screenshot under **Run lineage**. All six images show only the lineage graph, rendered from archived local execution receipts with Braidplane’s lineage component. See [capture provenance](lineage-captures.json).
+The first six recipes include lineage screenshots rendered from archived local execution receipts. See [capture provenance](lineage-captures.json).
 
 Read [setup and execution](GUIDE.md), [coverage and friction](COVERAGE.md), and the selected recipe before creating resources. Each recipe includes its full spec, operations where required, logical binding template, fixtures, expected output, and separate validation/execution records.
 
@@ -19,7 +20,7 @@ Read [setup and execution](GUIDE.md), [coverage and friction](COVERAGE.md), and 
 
 The initial five recipes passed offline/ref-aware validation and controlled local runtime execution at the source revision in manifest.json. The advanced settlement review preserves its separate historical BP-1011 rehearsal and source checkpoint in its execution.json. PostgreSQL, MongoDB, MySQL and S3-compatible storage were local containers; HTTP was a synthetic fixture. BigQuery and HubSpot were local protocol mocks. Their receipts do not establish Google Cloud or HubSpot account acceptance, provider retries, or production readiness.
 
-The published [CLI v0.1.0-alpha.6](https://github.com/Braidplane/cli/releases/tag/v0.1.0-alpha.6) validates all six included specs. Both a fresh Go installation and the verified macOS ARM64 release archive passed; [public CLI validation](public-cli-validation.json) records the original five-recipe checks; the advanced recipe's validation.json records its additional checks. Runtime/target-validation receipts retain their original source revision and provider limits. Public alpha.5 rejects the left joins used here; use the version pinned in cli-version.txt.
+The published [CLI v0.1.0-alpha.6](https://github.com/Braidplane/cli/releases/tag/v0.1.0-alpha.6) validates the collection offline. Both a fresh Go installation and the verified macOS ARM64 release archive passed; [public CLI validation](public-cli-validation.json) records the original five-recipe checks; the advanced recipe's validation.json records its additional checks. The scheduled sync migration records its own offline and local runtime checks. Runtime/target-validation receipts retain their original source revision and provider limits. Public alpha.5 rejects the left joins used here; use the version pinned in cli-version.txt.
 
 With the Go toolchain pinned in .go-version available, install the public CLI and check the collection (its install directory must be on PATH):
 

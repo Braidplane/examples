@@ -23,7 +23,7 @@ class IntegrityTests(unittest.TestCase):
         (self.root / 'manifest.json').write_text(json.dumps(manifest))
 
     def test_current_canonical_collection(self):
-        self.assertEqual(validate.validate_repository(self.root), 6)
+        self.assertEqual(validate.validate_repository(self.root), 7)
 
     def test_duplicate_recipe_is_rejected(self):
         manifest = self.manifest()

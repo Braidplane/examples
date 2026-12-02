@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-12-01",
+  "result": "passed",
+  "spec_sha256": "6122e2e9eba023822ba1d2e753eef8edbe518bb96f25610faddc64979b1a914e",
+  "offline_cli": "v0.1.0-alpha.6 (public Go installation)",
+  "target_validation_core_revision": "f08680b5d731f4c1021b3baf3611b0c28f6be454",
+  "target_validation": "passed for the bound local project"
+}

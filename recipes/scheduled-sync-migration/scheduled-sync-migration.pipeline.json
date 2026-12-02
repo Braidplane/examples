@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "slug": "scheduled-sync-migration",
+    "name": "Scheduled orders sync migration"
+  },
+  "steps": [
+    {
+      "kind": "query",
+      "slug": "read-orders",
+      "query": {
+        "data_source_ref": "orders-source",
+        "operation_type": "sql",
+        "operation_inline": {
+          "type": "postgres",
+          "sql": "SELECT id, change_id, amount FROM migration_source.orders WHERE change_id > COALESCE(CAST({{runtime.incremental.lower_bound.value}} AS bigint), 0) AND (CAST({{runtime.incremental.upper_bound.value}} AS bigint) IS NULL OR change_id <= CAST({{runtime.incremental.upper_bound.value}} AS bigint)) ORDER BY change_id"
+        },
+        "incremental": {
+          "checkpoint_kind": "watermark",
+          "field": "change_id",
+          "ordering": ["change_id"],
+          "dedupe_key": "id"
+        },
+        "output_contract": {
+          "representation": "rows",
+          "fields": [
+            {"name": "id", "type": "string", "required": true},
+            {"name": "change_id", "type": "integer", "required": true},
+            {"name": "amount", "type": "integer", "required": true}
+          ]
+        }
+      }
+    },
+    {
+      "kind": "sink",
+      "slug": "upsert-orders",
+      "sink": {
+        "data_source_ref": "orders-destination",
+        "operation_type": "sql",
+        "input": "read-orders",
+        "idempotency_class": "naturally_idempotent",
+        "operation_inline": {
+          "type": "postgres",
+          "sql": "INSERT INTO migration_candidate.orders (id, change_id, amount) SELECT id, change_id, amount FROM input ON CONFLICT (id) DO UPDATE SET change_id = EXCLUDED.change_id, amount = EXCLUDED.amount WHERE migration_candidate.orders.change_id < EXCLUDED.change_id"
+        }
+      }
+    }
+  ]
+}

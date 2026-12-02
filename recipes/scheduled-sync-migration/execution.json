@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-01T14:44:57.885054+01:00",
+  "execution_status": "succeeded",
+  "scope": "Isolated Core API and worker, synthetic Git authoring, one disposable PostgreSQL 18.6 database and separate destination schemas",
+  "source_checkpoint": "f08680b5d731f4c1021b3baf3611b0c28f6be454",
+  "source_fixture_commit": "b303b4afdef7d17fa17857caa9a4bf1ed690189f",
+  "spec_file_sha256": "6122e2e9eba023822ba1d2e753eef8edbe518bb96f25610faddc64979b1a914e",
+  "pipeline_slug": "scheduled-sync-migration",
+  "run_slug": "plain305-shadow",
+  "executed_spec_hash": "bd52c3d913f6855c9a94cd18cee33348b1aa5df308271070a4fa537a81470275",
+  "events": [
+    {
+      "at": "2026-12-01T14:44:50.139714+01:00",
+      "status": "succeeded",
+      "step": "read-orders",
+      "type": "step_succeeded"
+    },
+    {
+      "at": "2026-12-01T14:44:50.711878+01:00",
+      "status": "succeeded",
+      "step": "upsert-orders",
+      "type": "step_succeeded"
+    }
+  ],
+  "qualification_asset_hashes": {
+    "recipes/scheduled-sync-migration/setup.sql": "97dd7d3a2733c5c83418558c4a59ea55032d28e8d74f833253668ffb48696088",
+    "recipes/scheduled-sync-migration/legacy-sync.sql": "a2336a25f606810d7b4303138e438833c4a16b729c883f311d98481d816df0f3",
+    "recipes/scheduled-sync-migration/verify.sql": "ca983ddde90afc55a4a1136dc08068c9aacf0058f32f679ef33ce6e2aa7af42a",
+    "recipes/scheduled-sync-migration/run-candidate.sh": "e8c5a8f1d509cfec7a317f698500aa585fd679aab610b3856c38d986b3b06fee",
+    "recipes/scheduled-sync-migration/rehearse.sh": "ab0f85171cfc2989d71cee3e13a9e3d4138ce79f17b26880adeeb9fd2900ff92",
+    "recipes/scheduled-sync-migration/expected.json": "a1a282f5db04ddc2be457c8af07c9d9a78667293a0976a8c0316c6a0ba65838f"
+  },
+  "destination_comparison": {
+    "expected_output_match": true,
+    "checks_in_order": [
+      {
+        "schema": "migration_legacy",
+        "rows": 3,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "schema": "migration_candidate",
+        "rows": 3,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "schema": "migration_candidate",
+        "rows": 3,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "schema": "migration_candidate",
+        "rows": 4,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "schema": "migration_candidate",
+        "rows": 4,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_keys": 0
+      },
+      {
+        "schema": "migration_legacy",
+        "rows": 5,
+        "missing": 0,
+        "unexpected": 0,
+        "duplicate_keys": 0
+      }
+    ],
+    "missing_row_negative_check": "rejected",
+    "duplicate_key_negative_check": "rejected"
+  },
+  "bootstrap_watermark": 3,
+  "rollback_legacy_watermark": 6,
+  "candidate_runs": [
+    {
+      "run_slug": "plain305-shadow",
+      "status": "succeeded",
+      "mode": "backfill",
+      "checkpoint_status": "skipped",
+      "lower_watermark": 0,
+      "upper_watermark": 3,
+      "source_rows": 3
+    },
+    {
+      "run_slug": "plain305-replay",
+      "status": "succeeded",
+      "mode": "backfill",
+      "checkpoint_status": "skipped",
+      "lower_watermark": 0,
+      "upper_watermark": 3,
+      "source_rows": 3
+    },
+    {
+      "run_slug": "plain305-first",
+      "status": "succeeded",
+      "mode": "incremental",
+      "checkpoint_status": "committed",
+      "lower_watermark": 3,
+      "upper_watermark": 5,
+      "source_rows": 2
+    },
+    {
+      "run_slug": "plain305-failure",
+      "status": "failed",
+      "mode": "incremental",
+      "checkpoint_status": "blocked",
+      "lower_watermark": 5,
+      "upper_watermark": 6,
+      "source_rows": 1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "pipeline": "scheduled-sync-migration",
+  "bindings": [
+    {"logical_ref": "orders-source", "data_source_slug": "<postgres-read-connection>"},
+    {"logical_ref": "orders-destination", "data_source_slug": "<postgres-write-connection>"}
+  ]
+}

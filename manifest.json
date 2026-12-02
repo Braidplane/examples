@@ -313,6 +313,50 @@
         "recipes/settlement-review/observed-comparisons.json",
         "recipes/settlement-review/observed-totals.json"
       ]
+    },
+    {
+      "slug": "scheduled-sync-migration",
+      "task": "Move one scheduled PostgreSQL sync to Braidplane while keeping the scheduler",
+      "spec": "recipes/scheduled-sync-migration/scheduled-sync-migration.pipeline.json",
+      "connector_roles": {
+        "postgres": "source and sink"
+      },
+      "representations": [
+        "rows"
+      ],
+      "pattern": "bounded backfill, checkpoint bootstrap and scheduler handoff",
+      "validation": {
+        "status": "passed",
+        "evidence": "recipes/scheduled-sync-migration/validation.json"
+      },
+      "execution": {
+        "status": "verified_local",
+        "evidence": "recipes/scheduled-sync-migration/execution.json"
+      },
+      "bindings": "recipes/scheduled-sync-migration/bindings.template.json",
+      "expected": "recipes/scheduled-sync-migration/expected.json",
+      "assets": [
+        "recipes/scheduled-sync-migration/README.md",
+        "recipes/scheduled-sync-migration/bindings.template.json",
+        "recipes/scheduled-sync-migration/execution.json",
+        "recipes/scheduled-sync-migration/expected.json",
+        "recipes/scheduled-sync-migration/run-candidate.sh",
+        "recipes/scheduled-sync-migration/legacy-sync.sql",
+        "recipes/scheduled-sync-migration/rehearse.sh",
+        "recipes/scheduled-sync-migration/scheduled-sync-migration.pipeline.json",
+        "recipes/scheduled-sync-migration/setup.sql",
+        "recipes/scheduled-sync-migration/validation.json",
+        "recipes/scheduled-sync-migration/verify.sql"
+      ],
+      "operations": [],
+      "docs": "recipes/scheduled-sync-migration/README.md",
+      "setup_assets": [
+        "recipes/scheduled-sync-migration/setup.sql",
+        "recipes/scheduled-sync-migration/legacy-sync.sql",
+        "recipes/scheduled-sync-migration/verify.sql",
+        "recipes/scheduled-sync-migration/run-candidate.sh",
+        "recipes/scheduled-sync-migration/rehearse.sh"
+      ]
     }
   ],
   "public_cli": {
